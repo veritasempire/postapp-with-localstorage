@@ -1,0 +1,208 @@
+/* ================= GLOBAL ================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    color: #000;
+    overflow-x: hidden;
+
+    /* ✅ CLEAN BACKGROUND */
+    background: url("https://i.pinimg.com/736x/53/e1/01/53e101e19fbfcbd81d61771ada87c17b.jpg") no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+}
+
+/* OPTIONAL: DARK GLASS OVERLAY (better UI) */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: -1;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+   background: rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.app-title {
+    color: #000;
+    font-family: 'Gill Sans', sans-serif;
+}
+
+.form-control {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: #000;
+    backdrop-filter: blur(8px);
+    margin: 10px;
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.search {
+      background: linear-gradient(90deg, #9DB1D9, #E8E6F7);
+    border: none;
+    padding: 6px 14px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.search:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgb(0, 0, 0);
+}
+
+/* ================= LAYOUT ================= */
+.app-layout {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 25px;
+    padding: 25px;
+}
+
+@media (max-width: 900px) {
+    .app-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ================= GLASS PANEL ================= */
+.glass {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+/* ================= INPUTS ================= */
+input,
+textarea,
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    border: none;
+    outline: none;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+input,
+textarea {
+    background: rgba(255, 255, 255, 0.12);
+    color: #000;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+textarea {
+    resize: none;
+    min-height: 100px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: rgba(0, 0, 0, 0.7);
+}
+
+/* ================= BUTTON ================= */
+button {
+    background: linear-gradient(90deg, #9DB1D9, #E8E6F7);
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+    margin: 10px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* ================= IMAGE BLOCK ================= */
+.image-block {
+    display: flex;
+    gap: 10px;
+}
+
+.image-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    text-align: center;
+    padding: 10px;
+    cursor: pointer;
+}
+
+/* ================= POST CARD ================= */
+.post {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(8px);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(255,255,255,0.15);
+    animation: fadeUp 0.4s ease;
+    margin: 10px;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.post img {
+    width: 100%;
+    border-radius: 14px;
+    margin-top: 10px;
+}
+
+/* ================= COMMENT ================= */
+.comment {
+    margin-left: 10px;
+    margin-top: 6px;
+    font-size: 13px;
+    border-left: 2px solid rgba(255, 255, 255, 0.4);
+    padding-left: 8px;
+}
+
+/* ================= FOOTER ================= */
+.glass-footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    padding: 14px 10px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.8);
+    text-align: center;
+    color: #000;
+    z-index: 10;
+}
+
+.glass-footer p {
+    margin: 4px 0;
+}
+
+.glass-footer .small {
+    font-size: 13px;
+    opacity: 0.8;
+}

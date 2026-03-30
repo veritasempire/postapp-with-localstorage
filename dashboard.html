@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Social App</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+  <nav class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+
+      <!-- LOGO + BRAND -->
+      <a class="navbar-brand d-flex align-items-center gap-2" id="logo" href="./ve.png">
+        <img src="ve.png" alt="Logo" width="36" height="36" style="border-radius:50%">
+        <h5 class="app-title">VE-Mini Post App</h5>
+      </a>
+
+      <form class="d-flex" id="searchForm">
+        <input id="searchInput" class="form-control me-2 " type="search" placeholder="Search" />
+        <button id="searchBtn" class="search" type="submit" >Search</button>
+
+        <br>
+        <br>
+
+            <button class="logout-btn" onclick="logoutUser()">
+        <span>Log Out</span>
+        <div class="door">
+          <div class="person"></div>
+        </div>
+      </button>
+
+      
+      </form>
+
+
+    </div>
+  </nav>
+
+
+  <div class="app-layout">
+    <!-- LEFT : CREATE POST -->
+    <div class="panel glass">
+      <center>
+        <h3>Create Post</h3>
+      </center>
+
+      <input id="username" placeholder="Username" required>
+      <input id="title" placeholder="Post title" required>
+      <textarea id="description" placeholder="What's on your mind?" required></textarea>
+
+      <!-- IMAGE BLOCK -->
+      <div class="image-block">
+        <label class="image-btn">
+          Upload Image
+          <input type="file" id="imageFile" accept="image/*" hidden>
+        </label>
+
+        <input id="imageURL" placeholder="Image URL (optional)">
+      </div>
+
+      <div id="imagePreview" class="image-preview hidden"></div>
+
+      <button id="post" onclick="addPost()">Post</button>
+
+    </div>
+
+    <!-- RIGHT : FEED -->
+    <div class="panel glass">
+
+      <h2 style="margin-top:5px">FEED</h2>
+      <div id="feed"></div>
+    </div>
+
+  </div>
+
+  <footer class="footer glass-footer">
+    <p>© 2026 Mini Social App. All rights reserved.</p>
+    <p class="small">
+      Developed by Veritas Empir/Arvish • Built with ❤️ using HTML, CSS & JavaScript
+    </p>
+  </footer>
+
+
+  <script type="module" src="dashboard.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
